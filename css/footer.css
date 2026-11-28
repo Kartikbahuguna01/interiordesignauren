@@ -1,0 +1,423 @@
+
+/* Footer (info panel + image slideshow) */
+
+/* ==========================================================================
+   Footer: brown information panel (left) + image slideshow (right)
+   Layout follows the design reference: edge-to-edge, 7px gutter, panel ≈ 60%.
+   Every measurement inside the panel uses `cqw` (1% of the panel's width),
+   so the whole composition scales proportionally with the screen.
+   ========================================================================== */
+
+.ft {
+  --ft-gap: .8vw;
+  --ft-ease: cubic-bezier(.77, 0, .18, 1);
+
+  display: grid;
+  grid-template-columns: 758fr 480fr;
+  gap: var(--ft-gap);
+  margin-top: var(--section-y);
+  padding-top: 3px;
+  background: #fff;
+  color: #fff;
+}
+
+/* ---------- Information panel ---------- */
+
+.ft__panel {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  grid-template-columns: 22% 28% 21% 29%;
+  align-content: start;
+  aspect-ratio: 758 / 364;
+  padding-top: 3.8vw; /* viewport units on purpose: the panel itself is the container */
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(120, 70, 20, .35), transparent 60%),
+    linear-gradient(160deg, #3b1d00 0%, #2a1400 55%, #1f0f00 100%);
+  box-shadow: inset 0 1px 0 rgba(233, 215, 195, .18);
+  font: 300 1.22cqw/1.3 var(--font);
+}
+
+/* Vertical rule + social icons */
+.ft__rail {
+  position: relative;
+  padding-left: 9.3cqw;
+}
+
+.ft__line {
+  display: block;
+  width: 1px;
+  height: 8cqw;
+  margin: 1.5cqw 0 0 1.1cqw;
+  background: linear-gradient(to bottom, rgba(233, 215, 195, .8), rgba(233, 215, 195, 0));
+  transform-origin: top;
+}
+
+.ft__social {
+  display: flex;
+  flex-direction: column;
+  gap: 2.6cqw;
+  margin: 2.8cqw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ft__social a {
+  display: block;
+  width: 1.9cqw;
+  min-width: 15px;
+  opacity: .7;
+  transition: transform .5s var(--ft-ease), opacity .3s;
+}
+
+.ft__social a:hover {
+  opacity: 1;
+  transform: translateY(-3px) scale(1.12);
+}
+
+.ft__social svg {
+  display: block;
+  width: 100%;
+  fill: #e9d7c3;
+}
+
+/* Link columns */
+.ft__col {
+  padding-left: 1.6cqw;
+  border-left: 1px solid rgba(233, 215, 195, .1);
+}
+
+.ft__col h4 {
+  margin: 0 0 2cqw;
+  font-size: .92cqw;
+  font-weight: 400;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: rgba(233, 215, 195, .62);
+}
+
+.ft__col a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  width: max-content;
+  margin-bottom: 1.35cqw;
+  font-size: 1.2cqw;
+  font-weight: 300;
+  letter-spacing: .03em;
+  color: rgba(255, 255, 255, .84);
+  transition: color .35s ease;
+}
+
+.ft__col a:hover { color: #f3e4cf; }
+
+/* Hairline that draws in under a hovered link */
+.ft__col a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .5s var(--ft-ease);
+}
+
+.ft__col a:hover::after,
+.ft__col a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.ft__col svg {
+  flex: none;
+  width: 1.5cqw;
+  min-width: 12px;
+  fill: #e9d7c3;
+  opacity: .75;
+}
+
+.ft__col--contact a { margin-bottom: 1.6cqw; }
+
+/* Cursor spotlight: golden light that follows the pointer over the panel */
+.ft__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(7cqw circle at var(--mx, 50%) var(--my, 50%), rgba(255, 226, 120, .55), rgba(255, 210, 70, .18) 60%, transparent 100%),
+    radial-gradient(36cqw circle at var(--mx, 50%) var(--my, 50%), rgba(255, 190, 40, .34), rgba(255, 190, 40, .1) 48%, transparent 74%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+
+.ft__panel.is-lit::before { opacity: 1; }
+
+/* Oversized thin wordmark — soft base, a travelling shine and a cursor highlight */
+.ft__mark {
+  position: absolute;
+  left: 14.9%;
+  right: 15.9%;
+  bottom: 1.2cqw;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font: 100 12.5cqw/.74 var(--font);
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+  transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ft__mark span {
+  --lx: -999px;
+  --ly: -999px;
+  color: transparent;
+  background:
+    radial-gradient(10cqw circle at var(--lx) var(--ly), #fff3b0 0, rgba(255, 214, 80, .95) 38%, transparent 100%),
+    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%) 160% 0 / 260% 100% no-repeat,
+    rgba(255, 255, 255, .96);
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ft-shine 5.5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 140ms + 1.2s);
+  filter: drop-shadow(0 0 0 rgba(255, 236, 190, 0));
+}
+
+.ft__panel.is-lit .ft__mark span { filter: drop-shadow(0 0 1.3cqw rgba(255, 196, 40, .55)); }
+
+@keyframes ft-shine {
+  0%, 55% { background-position: 0 0, 160% 0, 0 0; }
+  100%    { background-position: 0 0, -60% 0, 0 0; }
+}
+
+/* ---------- Slideshow ---------- */
+
+.ft__media {
+  position: relative;
+  overflow: hidden;
+  background: #1c1914;
+}
+
+.ft__slides,
+.ft__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.ft__slide {
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.ft__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+}
+
+.ft__slide.is-active,
+.ft__slide.is-leaving { visibility: visible; }
+
+.ft__slide.is-active { z-index: 1; }
+
+/* Incoming slide: wipes in from the right while its photo settles */
+.ft__slide.is-entering {
+  visibility: visible;
+  z-index: 2;
+  clip-path: inset(0 0 0 100%);
+  animation: ft-wipe 1.3s var(--ft-ease) forwards;
+}
+
+.ft__slide.is-entering img { animation: ft-settle 1.9s cubic-bezier(.16, 1, .3, 1) forwards; }
+
+/* Outgoing slide: slides back slightly and darkens (parallax) */
+.ft__slide.is-leaving { z-index: 1; }
+.ft__slide.is-leaving img { animation: ft-recede 1.3s var(--ft-ease) forwards; }
+
+/* Slow drift while a slide is on screen */
+.ft__slide.is-active img { animation: ft-drift 7s linear forwards; }
+
+@keyframes ft-wipe    { to { clip-path: inset(0 0 0 0); } }
+@keyframes ft-settle  { from { transform: scale(1.3) translateX(6%); } to { transform: scale(1.08); } }
+@keyframes ft-recede  { to { transform: scale(1.08) translateX(-14%); filter: brightness(.55); } }
+@keyframes ft-drift   { from { transform: scale(1.08); } to { transform: scale(1.14); } }
+
+/* Pagination */
+.ft__dots {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.ft__dots button {
+  position: relative;
+  width: 26px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ft__dots button::before,
+.ft__dots button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .45);
+}
+
+/* Fill that runs for the autoplay interval */
+.ft__dots button::after {
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.ft__dots button.is-active::after {
+  animation: ft-fill var(--ft-interval, 5500ms) linear forwards;
+}
+
+.ft__media.is-paused .ft__dots button.is-active::after { animation-play-state: paused; }
+
+@keyframes ft-fill { to { transform: scaleX(1); } }
+
+/* ---------- Entrance (added by js/footer-carousel.js) ---------- */
+
+.ft.is-ready .ft__mark span,
+.ft.is-ready .ft__col > *,
+.ft.is-ready .ft__social li {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.ft.is-ready .ft__line { transform: scaleY(0); }
+
+.ft.is-ready .ft__media { clip-path: inset(0 0 0 100%); }
+
+.ft.is-in .ft__mark span,
+.ft.is-in .ft__col > *,
+.ft.is-in .ft__social li {
+  opacity: 1;
+  transform: none;
+  transition: opacity .9s ease, transform 1.1s cubic-bezier(.16, 1, .3, 1);
+  transition-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+
+.ft.is-in .ft__line {
+  transform: none;
+  transition: transform 1.1s var(--ft-ease) .1s;
+}
+
+.ft.is-in .ft__media {
+  clip-path: inset(0);
+  transition: clip-path 1.4s var(--ft-ease) .2s;
+}
+
+/* ---------- Tablet / phone ---------- */
+
+@media (max-width: 760px) {
+  .ft {
+    --ft-gap: 6px;
+    grid-template-columns: 1fr;
+  }
+
+  .ft__panel {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-32) var(--space-24);
+    aspect-ratio: auto;
+    padding: var(--space-48) var(--pad) var(--space-16);
+    font-size: 12.5px;
+    background: linear-gradient(160deg, #3b1d00 0%, #1f0f00 100%);
+  }
+
+  .ft__rail {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    padding: 0;
+  }
+
+  .ft__line { display: none; }
+
+  .ft__social {
+    flex-direction: row;
+    gap: var(--space-24);
+    margin: 0;
+  }
+
+  .ft__social a { width: 18px; }
+
+  .ft__col {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ft__col h4 {
+    margin-bottom: 14px;
+    font-size: 10.5px;
+    letter-spacing: .28em;
+  }
+
+  .ft__col a {
+    gap: var(--space-12);
+    margin-bottom: var(--space-12);
+    font-size: 12.5px;
+  }
+
+  .ft__col svg { width: 14px; }
+
+  .ft__col--contact { grid-column: 1 / -1; }
+  .ft__col--contact a { margin-bottom: var(--space-16); }
+
+  .ft__mark {
+    position: static;
+    grid-column: 1 / -1;
+    margin: 0 4px;
+    padding-bottom: var(--space-16);
+    font-size: 19vw;
+  }
+
+  .ft__media { aspect-ratio: 4 / 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft__slide.is-active img,
+  .ft__slide.is-entering img,
+  .ft__slide.is-leaving img { animation: none; transform: scale(1.08); }
+
+  .ft__slide.is-entering { animation: ft-fade .6s linear forwards; clip-path: none; }
+  .ft__slide.is-leaving img { filter: none; }
+  .ft__mark span { animation: none; color: #fff; background: none; }
+  .ft__panel::before { display: none; }
+
+  .ft.is-ready .ft__mark span,
+  .ft.is-ready .ft__col > *,
+  .ft.is-ready .ft__social li { opacity: 1; transform: none; }
+  .ft.is-ready .ft__line { transform: none; }
+  .ft.is-ready .ft__media { clip-path: none; }
+}
+
+@keyframes ft-fade { from { opacity: 0; } to { opacity: 1; } }
+

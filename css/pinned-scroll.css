@@ -1,0 +1,114 @@
+/* Pinned horizontal scroll (Specialities, New Arrivals, Expertise, Stories) */
+
+/* ================= Pinned horizontal scroll (Specialities + New Arrivals) =================
+   Vertical scroll drives a horizontal track. Everything is a pure function of scroll position,
+   so it reverses perfectly. Only active when JS adds .hs-on; otherwise the native row is kept. */
+.hs-on {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.hs__pin {
+  position: sticky;
+  top: var(--pin-top,0px);
+  height: auto;
+  margin: 0 calc(-1 * var(--pad));
+  padding: var(--section-y) var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.hs-on .scrollbar {
+  opacity: var(--h,1);
+  transform: translate3d(0,calc((1 - var(--h,1)) * 22px),0);
+}
+
+.hs-on .cards {
+  position: relative;
+  overflow: visible;
+  scroll-snap-type: none;
+  will-change: transform;
+}
+
+.hs-on .card,
+.hs-on .product {
+  opacity: var(--o,1);
+  transform: translate3d(0,calc((1 - var(--r,1)) * 44px),0) scale(var(--cs,1));
+  transform-origin: 50% 60%;
+  will-change: transform,opacity;
+}
+
+.hs-on .card__img,
+.hs-on .product__img {
+  clip-path: inset(calc((1 - var(--r,1)) * 100%) 0 0 0);
+}
+
+.hs-on .card__img img,
+.hs-on .product__img img {
+  transform: translate3d(var(--px,0%),0,0) scale(var(--is,1.16)) !important;
+  transition: scale 1.4s var(--ease) !important;
+  scale: 1;
+  will-change: transform;
+}
+
+.hs-on .card:hover .card__img img,
+.hs-on .card:focus-visible .card__img img,
+.hs-on .product:hover .product__img img,
+.hs-on .product:focus-visible .product__img img {
+  scale: 1.045;
+}
+
+.hs-on .card__meta,
+.hs-on .product__meta {
+  opacity: var(--m,1);
+  transform: translate3d(0,calc((1 - var(--m,1)) * 16px),0);
+}
+
+/* Our Expertise (same engine, cards rise one by one as you scroll) */
+.hs-on .xcard {
+  opacity: var(--o,1);
+  transform: translate3d(0,calc((1 - var(--r,1)) * 44px),0) scale(var(--cs,1));
+  clip-path: inset(calc((1 - var(--r,1))*100%) 0 0 0);
+  will-change: transform,opacity;
+}
+
+.hs-on .xcard img {
+  transform: translate3d(var(--px,0%),0,0) scale(var(--is,1.16)) !important;
+  transition: scale 1.4s var(--ease) !important;
+  scale: 1;
+  will-change: transform;
+}
+
+.hs-on .xcard:hover img,
+.hs-on .xcard:focus-visible img {
+  scale: 1.045;
+}
+
+.hs-on .xcard__meta {
+  opacity: var(--m,1);
+  transform: translate3d(0,calc((1 - var(--m,1)) * 14px),0);
+}
+
+/* Stories of Inspired Living: pinned, vertical scroll drives the row */
+.hs-on .rv__count {
+  opacity: var(--h,1);
+}
+
+.hs-on .rv__row {
+  overflow: hidden;
+  scroll-snap-type: none;
+  cursor: default !important;
+}
+
+.hs-on .rvcard {
+  opacity: calc(.2 + .8 * var(--r,1));
+  transform: translate3d(0,calc((1 - var(--r,1)) * 36px),0) scale(var(--s,1));
+}
+
+.hs-on .rvcard__bg {
+  transform: translate3d(var(--px,0%),0,0) scale(1.14);
+  will-change: transform;
+}

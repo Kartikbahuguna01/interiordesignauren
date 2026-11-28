@@ -1,0 +1,121 @@
+/* Shared layout: spacing scale, section padding, section headings, welcome text */
+
+/* ================= Sections below hero ================= */
+/* ---------- Spacing system: every margin, padding and gap below comes from this scale ---------- */
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-96: 96px;
+  --section-y: var(--space-96);  /* top AND bottom padding of every section */
+  --gap-hero: var(--space-48);  /* hero title -> button */
+  --gap-heading: var(--space-40);  /* section heading -> first block */
+  --gap-block: var(--space-24);  /* scroll bar -> cards, counter -> row */
+  --gap-meta: var(--space-16);  /* image -> caption */
+  --gap-column: var(--space-64);  /* gutter between image and text columns */
+  --row-pad: var(--space-32);  /* breathing room inside each stacked step */
+  --gap-art: var(--space-64);  /* The Art of Design: heading -> first step */
+  --stack-1: var(--space-12);  /* small -> large text gaps inside a block */
+  --stack-2: var(--space-24);
+  --stack-3: var(--space-32);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gap-art: var(--space-56);
+    --section-y: var(--space-72);
+    --gap-hero: var(--space-40);
+    --gap-heading: var(--space-32);
+    --gap-column: var(--space-40);
+    --row-pad: var(--space-24);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gap-art: var(--space-48);
+    --section-y: var(--space-56);
+    --gap-hero: var(--space-32);
+    --gap-heading: var(--space-24);
+    --gap-block: var(--space-16);
+    --gap-meta: var(--space-12);
+    --gap-column: var(--space-24);
+    --row-pad: var(--space-16);
+    --stack-1: var(--space-8);
+    --stack-2: var(--space-16);
+    --stack-3: var(--space-24);
+  }
+}
+
+:root {
+  --color-heading: rgba(0,0,0,.6);
+  --color-muted: rgba(0,0,0,.6);
+  --color-line: #d9d9d9;
+  /* 1 design unit: Specialities is drawn on a 1440px desktop frame and scales with the viewport (min .75px, max 1.4px) */
+  --u: clamp(.75px,calc(100vw / 1440),1.4px);
+}
+
+.container {
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+/* Section heading */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  font-weight: var(--w-light);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--color-heading);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .section-heading h2 {
+    font-size: 17px;
+    letter-spacing: .16em;
+  }
+}
+
+/* Welcome paragraph */
+.welcome {
+  padding-block: var(--section-y);
+}
+
+.welcome__text {
+  max-width: 800px;
+  margin: var(--gap-heading) auto 0;
+  text-align: center;
+  font-size: 41px;
+  font-weight: var(--w-extralight);
+  line-height: 1.6;
+  color: var(--color-brand);
+}
+
+@media (max-width: 768px) {
+  .welcome__text {
+    font-size: 31px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome__text {
+    font-size: 27px;
+  }
+}

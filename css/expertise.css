@@ -1,0 +1,83 @@
+/* Our Expertise (five portrait cards) */
+
+/* ================= Our Expertise ================= */
+.expertise {
+  padding-block: var(--section-y);
+}
+
+/* Five equal portrait cards fill the row on desktop; on smaller screens they scroll sideways */
+.xcards {
+  gap: var(--space-24);
+}
+
+.xcard {
+  position: relative;
+  flex: none;
+  display: block;
+  width: min(72vw,340px);
+  aspect-ratio: 1/1.45;
+  overflow: hidden;
+  background: #e9e5de;
+  color: #fff;
+}
+
+@media (min-width: 1025px) {
+  .xcard {
+    width: calc((100vw - 2 * var(--pad) - 4 * var(--space-24)) / 5);
+  }
+}
+
+.xcard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.xcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 45%);
+  pointer-events: none;
+}
+
+.xcard:hover img,
+.xcard:focus-visible img {
+  transform: scale(1.05);
+}
+
+.xcard__meta {
+  position: absolute;
+  z-index: 1;
+  left: var(--space-16);
+  right: var(--space-16);
+  bottom: var(--space-16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.xcard__title {
+  font-size: clamp(11px,1vw,14px);
+  font-weight: var(--w-light);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.xcard .card__arrow {
+  flex: none;
+  width: max(26px,2.4vw);
+  height: max(26px,2.4vw);
+  border-color: rgba(255,255,255,.85);
+  color: #fff;
+}
+
+.xcard:hover .card__arrow,
+.xcard:focus-visible .card__arrow {
+  background: #fff;
+  color: var(--color-brand);
+}

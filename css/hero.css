@@ -1,0 +1,331 @@
+/* Hero, header, menu button, call-to-action, offer banner, full-screen menu */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  max-height: 900px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-shade);
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  padding-top: env(safe-area-inset-top);
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: var(--w-light);
+  letter-spacing: .6em;
+  padding-left: .6em;
+  line-height: 1;
+}
+
+@media (min-width: 769px) {
+  .logo {
+    font-size: 18px;
+  }
+}
+
+/* Menu button: no circle, just thin white lines (long / short / long).
+   Hover stretches the short line; when open the lines cross into a fine X.
+   The button itself stays a 47-53px tap target, and a faint shadow keeps the lines readable on any photo. */
+.burger {
+  --bw: 22px;
+  --bg: 6px;
+  position: absolute;
+  right: var(--pad);
+  top: calc(50% + env(safe-area-inset-top)/2);
+  transform: translateY(-50%);
+  width: 47px;
+  height: 47px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--bg);
+  filter: drop-shadow(0 1px 6px rgba(0,0,0,.45));
+}
+
+.burger__line {
+  display: block;
+  width: var(--bw);
+  height: 1.5px;
+  background: #fff;
+  border-radius: 1px;
+  transition: transform .5s var(--ease),width .5s var(--ease),opacity .25s;
+}
+
+.burger__line:nth-child(2) {
+  width: calc(var(--bw) * .62);
+}
+
+.burger:hover .burger__line:nth-child(2),
+.burger:focus-visible .burger__line:nth-child(2) {
+  width: var(--bw);
+}
+
+.burger:focus-visible {
+  outline: 1px solid rgba(255,255,255,.8);
+  outline-offset: -4px;
+}
+
+.burger[aria-expanded="true"] .burger__line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger[aria-expanded="true"] .burger__line:first-child {
+  transform: translateY(calc(var(--bg) + 1.5px)) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] .burger__line:last-child {
+  transform: translateY(calc(-1 * (var(--bg) + 1.5px))) rotate(-45deg);
+}
+
+@media (min-width: 769px) {
+  .burger {
+    --bw: 28px;
+    --bg: 7px;
+    width: 53px;
+    height: 53px;
+  }
+}
+
+/* ---------- Content ---------- */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(var(--header-h) * .2);
+}
+
+.hero__title {
+  font-weight: var(--w-thin);
+  font-size: clamp(28px,6.6vw,68px);
+  line-height: 1.3;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: var(--gap-hero);
+}
+
+/* Premium CTA: taller, hairline border, fill-sweep on hover */
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--cta-h);
+  padding: 0 clamp(36px,5vw,56px);
+  border: 1px solid var(--color-white);
+  font-size: 13px;
+  font-weight: var(--w-light);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  background: rgba(0,0,0,.12);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color .45s var(--ease);
+}
+
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: translateY(101%);
+  transition: transform .45s var(--ease);
+  z-index: -1;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  color: var(--color-brand);
+}
+
+.cta:hover::before,
+.cta:focus-visible::before {
+  transform: translateY(0);
+}
+
+@media (min-width: 769px) {
+  .cta {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Bottom offer banner (black 60%) ---------- */
+.offer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: calc(var(--banner-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--color-banner);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px,3vw,40px);
+}
+
+.offer__text {
+  font-size: 10px;
+  font-weight: var(--w-light);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  text-align: center;
+  transition: opacity .25s;
+}
+
+@media (min-width: 769px) {
+  .offer__text {
+    font-size: 13px;
+    letter-spacing: .08em;
+  }
+}
+
+.offer__nav {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  opacity: .85;
+  transition: opacity .2s,transform .2s var(--ease);
+}
+
+.offer__nav svg {
+  width: 7px;
+  height: 13px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.offer__nav:hover {
+  opacity: 1;
+}
+
+#offerPrev:hover {
+  transform: translateX(-2px);
+}
+
+#offerNext:hover {
+  transform: translateX(2px);
+}
+
+/* ---------- Menu overlay ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  background: rgba(20,12,6,.94);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(120px,24vh,240px);
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s var(--ease),visibility .4s;
+}
+
+.menu[hidden] {
+  display: flex;
+}
+
+.menu.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu ul {
+  list-style: none;
+  text-align: center;
+}
+
+.menu li {
+  margin: 18px 0;
+}
+
+.menu a {
+  font-size: clamp(20px,3vw,32px);
+  font-weight: var(--w-extralight);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .9;
+  transition: opacity .2s;
+}
+
+.menu a:hover {
+  opacity: 1;
+  color: #e9d7c3;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+body.menu-open .header {
+  z-index: 6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Phone: keep the heading on two lines */
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: 5.8vw;
+    letter-spacing: .1em;
+    white-space: nowrap;
+  }
+}
